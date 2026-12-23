@@ -1,0 +1,108 @@
+city,country,country_code,continent,latitude,longitude,population,photo,photo_2
+Moscow,Russia,RU,Europe,55.7558,37.6173,12537954,moscow_1.jpg,moscow_2.jpg
+Rome,Italy,IT,Europe,41.9028,12.4964,2873000,rome_1.jpg,rome_2.jpg
+Paris,France,FR,Europe,48.8566,2.3522,2161000,paris-1_1.jpg,
+Paris,France,FR,Europe,48.8566,2.3522,2161000,paris-2_1.jpg,
+Budapest,Hungary,HU,Europe,47.4979,19.0402,1752286,budapest_1.jpg,budapest_2.jpg
+Barcelona,Spain,ES,Europe,41.3851,2.1734,1620343,barcelona_1.jpg,
+Munich,Germany,DE,Europe,48.1351,11.582,1471508,munich_1.jpg,
+Abu Dhabi,United Arab Emirates,AE,Asia,24.4539,54.3773,1450000,abu-dhabi_1.jpg,abu-dhabi_2.jpg
+Belgrade,Serbia,RS,Europe,44.7866,20.4489,1397939,belgrade_1.jpg,belgrade_2.jpg
+Prague,Czech Republic,CZ,Europe,50.0755,14.4378,1318000,prague-1_1.jpg,prague-1_2.jpg
+Prague,Czech Republic,CZ,Europe,50.0755,14.4378,1318000,prague-2_1.jpg,
+Brussels,Belgium,BE,Europe,50.8503,4.3517,1211035,brussels_1.jpg,
+Amsterdam,Netherlands,NL,Europe,52.3676,4.9041,873555,amsterdam_1.jpg,amsterdam_2.jpg
+Skopje,North Macedonia,MK,Europe,42.0,21.4335,668518,skopje_1.jpg,skopje_2.jpg
+Bratislava,Slovakia,SK,Europe,48.1486,17.1077,423737,bratislava_1.jpg,
+Zurich,Switzerland,CH,Europe,47.3769,8.5417,415367,zurich_1.jpg,
+Ljubljana,Slovenia,SI,Europe,46.0569,14.5058,295504,ljubljana_1.jpg,ljubljana_2.jpg
+Podgorica,Montenegro,ME,Europe,42.4411,19.2636,236852,podgorica_1.jpg,
+Santo Domingo,Dominican Republic,DO,North America,18.4655,-69.9312,3658648,santo-domingo_1.jpg,
+Colombo,Sri Lanka,LK,Asia,7.2906,80.6337,125400,colombo_1.jpg,colombo_2.jpg
+Sydney,Australia,AU,Oceania,-33.8688,151.2093,5312163,sydney_1.jpg,sydney_2.jpg
+Praia,Cape Verde,CV,Africa,14.9177,-23.5092,159050,praia_1.jpg,
+Monaco,Monaco,MC,Europe,43.7384,7.4246,39150,monaco_1.jpg,
+Muscat,Oman,OM,Asia,23.5859,58.4059,1560330,muscat_1.jpg,
+Tokyo,Japan,JP,Asia,35.6762,139.6503,37393128,tokyo-1_1.jpg,tokyo-1_2.jpg
+Tokyo,Japan,JP,Asia,35.6762,139.6503,37393128,tokyo-2_1.jpg,
+Singapore,Singapore,SG,Asia,1.3521,103.8198,5685807,singapore_1.jpg,singapore_2.jpg
+Copenhagen,Denmark,DK,Europe,55.6761,12.5683,1346485,copenhagen_1.jpg,
+Cairo,Egypt,EG,Africa,30.0444,31.2357,20484965,cairo_1.jpg,cairo_2.jpg
+Nice,France,FR,Europe,43.7102,7.262,342637,nice_1.jpg,
+Geneva,Switzerland,CH,Europe,46.2044,6.1432,201818,geneva_1.jpg,geneva_2.jpg
+Bern,Switzerland,CH,Europe,46.9481,7.4474,144073,bern_1.jpg,
+Lucerne,Switzerland,CH,Europe,47.0502,8.3093,82620,lucerne_1.jpg,
+Strasbourg,France,FR,Europe,48.5734,7.7521,280966,strasbourg_1.jpg,
+Bordeaux,France,FR,Europe,44.8378,-0.5792,254436,bordeaux_1.jpg,bordeaux_2.jpg
+Venice,Italy,IT,Europe,45.4408,12.3155,261905,venice_1.jpg,
+Milan,Italy,IT,Europe,45.4642,9.19,1366180,milan_1.jpg,milan_2.jpg
+Naples,Italy,IT,Europe,40.8518,14.2681,967069,naples-1_1.jpg,
+Naples,Italy,IT,Europe,40.8518,14.2681,967069,naples-2_1.jpg,
+Split,Croatia,HR,Europe,43.5081,16.4402,178192,split_1.jpg,
+Dubai,United Arab Emirates,AE,Asia,25.2048,55.2708,3331420,dubai_1.jpg,
+Madrid,Spain,ES,Europe,40.4168,-3.7038,6642000,madrid_1.jpg,
+Seoul,South Korea,KR,Asia,37.5665,126.9780,,seoul_1.jpg,seoul_2.jpg
+Busan,South Korea,KR,Asia,35.1796,129.0756,,busan_1.jpg,busan_2.jpg
+DMZ,South Korea,KR,Asia,37.9577,126.7570,,dmz_1.jpg,dmz_2.jpg
+Berlin,Germany,DE,Europe,52.5200,13.4050,,berlin_1.jpg,berlin_2.jpg
+Florence,Italy,IT,Europe,43.7696,11.2558,,florence_1.jpg,florence_2.jpg
+Edinburgh,United Kingdom,GB,Europe,55.9533,-3.1883,,edinburgh-1_1.jpg,edinburgh-1_2.jpg
+Edinburgh,United Kingdom,GB,Europe,55.9533,-3.1883,,edinburgh-2_1.jpg,edinburgh-2_2.jpg
+Brighton,United Kingdom,GB,Europe,50.8225,-0.1372,,brighton_1.jpg,brighton_2.jpg
+Manchester,United Kingdom,GB,Europe,53.4808,-2.2426,,manchester_1.jpg,
+Bogotá,Colombia,CO,South America,4.7110,-74.0721,,bogota_1.jpg,bogota_2.jpg
+Nicosia,Cyprus,CY,Europe,35.1856,33.3823,,nicosia_1.jpg,nicosia_2.jpg
+Rhodes,Greece,GR,Europe,36.4341,28.2176,,rhodes_1.jpg,rhodes_2.jpg
+Olympia,Greece,GR,Europe,37.6383,21.6300,,olympia_1.jpg,
+Sivota,Greece,GR,Europe,39.4090,20.2400,,sivota_1.jpg,
+Brisbane,Australia,AU,Oceania,-27.4698,153.0251,,brisbane_1.jpg,brisbane_2.jpg
+Uluru,Australia,AU,Oceania,-25.3444,131.0369,,uluru_1.jpg,
+Bran,Romania,RO,Europe,45.5150,25.3672,,bran_1.jpg,bran_2.jpg
+Spielberg,Austria,AT,Europe,47.2167,14.7833,,spielberg_1.jpg,
+Salzburg,Austria,AT,Europe,47.8095,13.0550,,salzburg_1.jpg,
+Opatija,Croatia,HR,Europe,45.3376,14.3052,,opatija_1.jpg,
+Rovinj,Croatia,HR,Europe,45.0812,13.6387,,rovinj_1.jpg,rovinj_2.jpg
+Poreč,Croatia,HR,Europe,45.2269,13.5956,,porec_1.jpg,
+Dubrovnik,Croatia,HR,Europe,42.6507,18.0944,,dubrovnik_1.jpg,dubrovnik_2.jpg
+Berat,Albania,AL,Europe,40.7058,19.9522,,berat_1.jpg,berat_2.jpg
+Krujë,Albania,AL,Europe,41.5092,19.7928,,kruje_1.jpg,kruje_2.jpg
+Bruges,Belgium,BE,Europe,51.2093,3.2247,,bruges_1.jpg,
+Nîmes,France,FR,Europe,43.8367,4.3601,,nimes_1.jpg,
+Pont du Gard,France,FR,Europe,43.9475,4.5350,,pont-du-gard_1.jpg,
+Cap d'Agde,France,FR,Europe,43.2820,3.5130,,cap-d-agde_1.jpg,cap-d-agde_2.jpg
+Sète,France,FR,Europe,43.4075,3.6928,,sete_1.jpg,sete_2.jpg
+Annecy,France,FR,Europe,45.8992,6.1294,,annecy_1.jpg,
+Frankfurt,Germany,DE,Europe,50.1109,8.6821,,frankfurt_1.jpg,frankfurt_2.jpg
+Freiburg,Germany,DE,Europe,47.9990,7.8421,,freiburg_1.jpg,freiburg_2.jpg
+Palermo,Italy,IT,Europe,38.1157,13.3615,,palermo_1.jpg,palermo_2.jpg
+Orta San Giulio,Italy,IT,Europe,45.7977,8.4064,,orta-san-giulio_1.jpg,
+Capri,Italy,IT,Europe,40.5509,14.2429,,capri_1.jpg,
+Trieste,Italy,IT,Europe,45.6495,13.7768,,trieste_1.jpg,
+Sardinia,Italy,IT,Europe,40.1209,9.0129,,sardinia_1.jpg,
+Lausanne,Switzerland,CH,Europe,46.5197,6.6323,,lausanne_1.jpg,
+Gruyères,Switzerland,CH,Europe,46.5834,7.0828,,gruyeres-1_1.jpg,
+Gruyères,Switzerland,CH,Europe,46.5834,7.0828,,gruyeres-2_1.jpg,
+Jungfraujoch,Switzerland,CH,Europe,46.5475,7.9851,,jungfraujoch_1.jpg,
+Vaduz,Liechtenstein,LI,Europe,47.1410,9.5209,,vaduz_1.jpg,
+Ohrid,North Macedonia,MK,Europe,41.1172,20.8016,,ohrid_1.jpg,ohrid_2.jpg
+Miami,United States,US,North America,25.7617,-80.1918,,miami-1_1.jpg,
+Miami,United States,US,North America,25.7617,-80.1918,,miami-2_1.jpg,
+Dallas,United States,US,North America,32.7767,-96.7970,,dallas_1.jpg,
+Tucson,United States,US,North America,32.2226,-110.9747,,tucson_1.jpg,
+Arizona,United States,US,North America,34.2744,-111.6602,,arizona_1.jpg,
+Cozumel,Mexico,MX,North America,20.4230,-86.9223,,cozumel_1.jpg,
+Istanbul,Turkey,TR,Europe,41.0082,28.9784,,istanbul_1.jpg,
+Doha,Qatar,QA,Asia,25.2854,51.5310,,doha_1.jpg,
+Rabat,Morocco,MA,Africa,34.0209,-6.8416,,rabat_1.jpg,
+San Marino,San Marino,SM,Europe,43.9424,12.4578,,san-marino_1.jpg,
+Málaga,Spain,ES,Europe,36.7213,-4.4214,,malaga_1.jpg,
+Cádiz,Spain,ES,Europe,36.5271,-6.2886,,cadiz_1.jpg,
+Valencia,Spain,ES,Europe,39.4699,-0.3763,,valencia_1.jpg,
+A Coruña,Spain,ES,Europe,43.3623,-8.4115,,a-coruna_1.jpg,
+Mallorca,Spain,ES,Europe,39.6953,3.0176,,mallorca_1.jpg,
+Menorca,Spain,ES,Europe,39.9496,4.1104,,menorca_1.jpg,
+Belmopan,Belize,BZ,North America,17.2510,-88.7590,,belmopan_1.jpg,
+Bridgetown,Barbados,BB,North America,13.0975,-59.6167,,bridgetown_1.jpg,
+Albufeira,Portugal,PT,Europe,37.0891,-8.2479,,albufeira_1.jpg,
+Krakow,Poland,PL,Europe,50.0647,19.9450,,krakow_1.jpg,
+Luxembourg,Luxembourg,LU,Europe,49.6116,6.1319,,luxembourg_1.jpg,

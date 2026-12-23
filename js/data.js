@@ -120,7 +120,7 @@ const Data = (() => {
   async function load() { return parse(await fetchText()); }
 
   // The last copy of the sheet is kept on the device, so a repeat visit is instant
-  const CACHE_KEY = 'mysnowglobes:sheet:v1';
+  const CACHE_KEY = 'mysnowglobes:preview';
   function readCache() { try { return localStorage.getItem(CACHE_KEY); } catch (_) { return null; } }
   function writeCache(text) { try { localStorage.setItem(CACHE_KEY, text); } catch (_) { /* private mode */ } }
 
