@@ -205,7 +205,8 @@
       fresh.then(text => {
         if (text === cached) return;
         Data.writeCache(text);
-        applyData(Data.parse(text));
+        globes = Data.parse(text); // also used by the delayed first display below
+        applyData(globes);
       }).catch(err => console.warn('Sheet refresh failed, showing the saved copy', err));
     }
     setTimeout(() => applyData(globes, { animate: true }), 700);
