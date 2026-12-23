@@ -1,22 +1,18 @@
 # Photos des boules à neige
 
-Une photo par boule à neige, référencée dans la colonne `photo` du Google Sheets.
+Une ou deux photos par boule à neige, référencées dans les colonnes `photo` et `photo_2` du Google Sheets.
 
 ## Règles de nommage
 
-- Nom de la ville en minuscules, sans accents ni espaces : `colombo.jpg`, `santo-domingo.jpg`, `abu-dhabi.jpg`
-- Plusieurs boules de la même ville : `paris-2.jpg`
-- Format : `.jpg` (ou `.webp`)
+- Ville en minuscules, sans accents ni espaces, puis le numéro de la photo : `colombo_1.jpg`, `colombo_2.jpg`
+- Plusieurs boules de la même ville : `paris-1_1.jpg` (1re boule), `paris-2_1.jpg` (2e boule)
 
-## Taille
+## Format
 
-- Environ 2000 px de haut (pour pouvoir zoomer sur les détails)
-- Moins de 700 Ko par photo
-- JPG ou PNG (pas de HEIC : sur iPhone, Réglages → Appareil photo → Formats → « Le plus compatible »)
+- Portrait 3:4, 1500 × 2000 px, moins de 700 Ko, en JPG (pas de HEIC)
+- Sans données de localisation
 
-## Ajouter une photo
+## Miniatures
 
-1. Sur github.com, ouvrir ce dossier `photos/`
-2. **Add file → Upload files**, glisser la photo
-3. **Commit changes**
-4. Dans le Google Sheets, écrire le nom du fichier dans la colonne `photo`
+`thumbs/` contient une petite version (330 × 440 px) de chaque photo, avec le même nom, pour que la vitrine
+se charge vite. Si une miniature manque, le site utilise la grande photo.

@@ -61,6 +61,12 @@ const Data = (() => {
     return CONFIG.photosFolder + encodeURIComponent(v);
   }
 
+  // Small version used on the shelves (photos/thumbs/, same file name)
+  function thumbUrl(v) {
+    if (!v || /^https?:\/\//i.test(v) || v.includes('/')) return photoUrl(v);
+    return CONFIG.photosFolder + 'thumbs/' + encodeURIComponent(v);
+  }
+
   // --- Normalise rows into snow globe objects ---
   function normalise(rows) {
     const seen = {};
@@ -76,6 +82,7 @@ const Data = (() => {
       seen[id] = (seen[id] || 0) + 1;
       if (seen[id] > 1) id += '-' + seen[id];
       const date = parseDate(r.date_added);
+      const files = [r.photo, r.photo_2].filter(Boolean);
       globes.push({
         id,
         index: globes.length,
@@ -86,13 +93,21 @@ const Data = (() => {
         continent: r.continent || 'Other',
         color: (CONTINENTS[r.continent] || {}).color || DEFAULT_COLOR,
         lat, lng,
-        photo: photoUrl(r.photo),
+        photo: photoUrl(files[0]),
+        photos: files.map(f => ({ src: photoUrl(f), thumb: thumbUrl(f) })),
         date,
         notes: r.notes || '',
         population: parseInt(String(r.population || '').replace(/[^\d]/g, ''), 10) || null,
         distance: distanceKm(CONFIG.home.lat, CONFIG.home.lng, lat, lng),
       });
     });
+    // Several snow globes from the same place share one point on the map
+    const places = {};
+    globes.forEach(g => {
+      const key = slugify(g.city) + '|' + g.code;
+      (places[key] = places[key] || []).push(g);
+    });
+    Object.values(places).forEach(list => list.forEach(g => { g.place = list[0].id; g.siblings = list; }));
     return globes;
   }
 
@@ -116,12 +131,16 @@ const Data = (() => {
     const flags = Object.fromEntries(globes.map(g => [g.country, g.flag]));
     const sortedCountries = Object.entries(byCountry).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     const byDistance = [...globes].sort((a, b) => b.distance - a.distance);
-    const byPop = globes.filter(g => g.population).sort((a, b) => b.population - a.population);
+    // population records only make sense when every place has a figure
+    const byPop = globes.every(g => g.population) ? [...globes] : [];
+    byPop.sort((a, b) => b.population - a.population);
     const topCount = sortedCountries.length ? sortedCountries[0][1] : 0;
     const dated = globes.filter(g => g.date);
     const byYear = dated.reduce((acc, g) => (acc[g.date.getFullYear()] = (acc[g.date.getFullYear()] || 0) + 1, acc), {});
     return {
       total: globes.length,
+      places: new Set(globes.map(g => g.place)).size,
+      multiples: globes.filter(g => g.id === g.place && g.siblings.length > 1),
       countries: sortedCountries.length,
       continents: Object.keys(byContinent).length,
       sortedCountries, flags, byContinent,

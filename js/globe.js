@@ -88,10 +88,14 @@ const Globe = (() => {
   function toGeoJSON(globes) {
     return {
       type: 'FeatureCollection',
-      features: globes.map(g => ({
+      // one point per place; n = how many snow globes come from there
+      features: globes.filter(g => g.id === g.place).map(g => ({
         type: 'Feature',
         geometry: { type: 'Point', coordinates: [g.lng, g.lat] },
-        properties: { id: g.id, city: g.city, color: g.color },
+        properties: {
+          id: g.id, color: g.color, n: g.siblings.length,
+          label: g.siblings.length > 1 ? `${g.city} ×${g.siblings.length}` : g.city,
+        },
       })),
     };
   }
@@ -125,9 +129,10 @@ const Globe = (() => {
       cluster: true,
       clusterRadius: 38,
       clusterMaxZoom: 7,
+      clusterProperties: { total: ['+', ['get', 'n']] }, // snow globes, not places
     });
 
-    const clusterRadius = ['step', ['get', 'point_count'], 15, 5, 19, 15, 24];
+    const clusterRadius = ['step', ['get', 'total'], 15, 5, 19, 15, 24];
 
     map.addLayer({
       id: 'cluster-glow', type: 'circle', source: 'globes', filter: ['has', 'point_count'],
@@ -146,7 +151,7 @@ const Globe = (() => {
     });
     map.addLayer({
       id: 'cluster-count', type: 'symbol', source: 'globes', filter: ['has', 'point_count'],
-      layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': fontStack, 'text-size': 13, 'text-allow-overlap': true },
+      layout: { 'text-field': ['to-string', ['get', 'total']], 'text-font': fontStack, 'text-size': 13, 'text-allow-overlap': true },
       paint: { 'text-color': '#ffffff' },
     });
 
@@ -157,12 +162,21 @@ const Globe = (() => {
     map.addLayer({
       id: 'point', type: 'circle', source: 'globes', filter: ['!', ['has', 'point_count']],
       paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 5, 6, 7, 10, 9],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'],
+          1, ['case', ['>', ['get', 'n'], 1], 8, 5],
+          6, ['case', ['>', ['get', 'n'], 1], 10, 7],
+          10, ['case', ['>', ['get', 'n'], 1], 12, 9]],
         'circle-color': ['get', 'color'],
         'circle-stroke-color': '#ffffff',
         'circle-stroke-width': 1.5,
         'circle-stroke-opacity': 0.9,
       },
+    });
+    map.addLayer({
+      id: 'point-count', type: 'symbol', source: 'globes',
+      filter: ['all', ['!', ['has', 'point_count']], ['>', ['get', 'n'], 1]],
+      layout: { 'text-field': ['to-string', ['get', 'n']], 'text-font': fontStack, 'text-size': 12, 'text-allow-overlap': true },
+      paint: { 'text-color': '#08101f' },
     });
     map.addLayer({
       id: 'point-selected', type: 'circle', source: 'globes', filter: ['==', ['get', 'id'], ''],
@@ -176,7 +190,7 @@ const Globe = (() => {
     map.addLayer({
       id: 'point-label', type: 'symbol', source: 'globes', filter: ['!', ['has', 'point_count']], minzoom: 3.2,
       layout: {
-        'text-field': ['get', 'city'], 'text-font': fontStack, 'text-size': 12,
+        'text-field': ['get', 'label'], 'text-font': fontStack, 'text-size': 12,
         'text-offset': [0, 1.25], 'text-anchor': 'top', 'text-optional': true,
       },
       paint: { 'text-color': '#dfe8ff', 'text-halo-color': MAP_COLORS.halo, 'text-halo-width': 1.4 },
@@ -289,8 +303,8 @@ const Globe = (() => {
 
   function select(g, { fly = true, bottomPad = 0 } = {}) {
     spinning = false;
-    selectedId = g.id;
-    map.setFilter('point-selected', ['==', ['get', 'id'], g.id]);
+    selectedId = g.place;
+    map.setFilter('point-selected', ['==', ['get', 'id'], g.place]);
     if (fly) {
       map.flyTo({
         center: [g.lng, g.lat],

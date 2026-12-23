@@ -33,6 +33,8 @@ const UI = (() => {
     const nav = $('#chips');
     nav.innerHTML = chip('all', 'All', globes.length, '#ffffff') +
       order.map(c => chip(c, (CONTINENTS[c] || {}).short || c, counts[c], (CONTINENTS[c] || {}).color || DEFAULT_COLOR)).join('');
+    // desktop: the side panel starts right below the filters, however many rows they take
+    document.documentElement.style.setProperty('--top-h', $('.top').offsetHeight + 'px');
     nav.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => onPick(b.dataset.continent)));
   }
 
@@ -55,8 +57,9 @@ const UI = (() => {
 
   function tileArt(g, i) {
     if (g.photo) {
-      return `<img src="${esc(g.photo)}" alt="" loading="lazy" decoding="async"
-        onerror="this.parentNode.classList.remove('has-photo');this.outerHTML=this.parentNode.dataset.fallback">`;
+      // small photo first, then the full one, then the drawing
+      return `<img src="${esc(g.photos[0].thumb)}" data-full="${esc(g.photo)}" alt="" loading="lazy" decoding="async"
+        onerror="if(this.dataset.full){this.src=this.dataset.full;delete this.dataset.full;return}this.parentNode.classList.remove('has-photo');this.outerHTML=this.parentNode.dataset.fallback">`;
     }
     return miniGlobe(g, i);
   }
@@ -99,7 +102,7 @@ const UI = (() => {
   function renderSummary(stats) {
     $('#drawer-summary').innerHTML =
       `Collected since ${CONFIG.since}`;
-    $('#brand-sub').textContent = `${stats.total} cities in ${stats.countries} countries`;
+    $('#brand-sub').textContent = `${stats.total} snow globes, ${stats.places} places, ${stats.countries} countries`;
   }
 
   // ---------- Stats ----------
@@ -115,7 +118,7 @@ const UI = (() => {
       <div class="record static">
         <span class="record-label">Most snow globes</span>
         <span class="record-value">${s.topCountries.slice(0, 3).map(c => s.flags[c]).join(' ')} ${esc(s.topCountries.slice(0, 3).join(', '))}</span>
-        <span class="record-sub">${s.topCount} each</span>
+        <span class="record-sub">${s.topCount}${s.topCountries.length > 1 ? ' each' : ' snow globes'}</span>
       </div>` : '';
     const multi = s.sortedCountries.filter(([, n]) => n >= 2);
     const single = s.sortedCountries.filter(([, n]) => n < 2).map(([c]) => c).sort((a, b) => a.localeCompare(b));
@@ -129,6 +132,7 @@ const UI = (() => {
     $('#panel-stats').innerHTML = `
       <div class="kpis">
         <div class="kpi"><span>${s.total}</span>snow globes</div>
+        <div class="kpi"><span>${s.places}</span>places</div>
         <div class="kpi"><span>${s.countries}</span>countries</div>
       </div>
 
@@ -146,6 +150,11 @@ const UI = (() => {
         ${record('Biggest city', s.biggest, s.biggest ? people(s.biggest.population) : '')}
         ${record('Smallest city', s.smallest, s.smallest ? people(s.smallest.population) : '')}
         ${record(`Farthest from ${esc(CONFIG.home.name)}`, s.farthest, s.farthest ? fmt.format(Math.round(s.farthest.distance)) + ' km' : '')}
+        ${s.multiples.length ? `
+        <div class="record static wide">
+          <span class="record-label">More than one from the same place</span>
+          <span class="record-value">${s.multiples.map(g => `${g.flag} ${esc(g.city)} ×${g.siblings.length}`).join(', ')}</span>
+        </div>` : ''}
       </div>
 
       ${years.length ? `
@@ -168,7 +177,7 @@ const UI = (() => {
         <summary>+ ${single.length} ${single.length === 1 ? 'country' : 'countries'} with one snow globe</summary>
         <p>${single.map(c => `<span>${s.flags[c] || '🌍'} ${esc(c)}</span>`).join('')}</p>
       </details>` : ''}`;
-    $('#panel-stats').querySelectorAll('.record').forEach(r => r.addEventListener('click', () => onOpen(r.dataset.id)));
+    $('#panel-stats').querySelectorAll('.record[data-id]').forEach(r => r.addEventListener('click', () => onOpen(r.dataset.id)));
   }
 
   // ---------- Drawer (bottom sheet on mobile, side panel on desktop) ----------
@@ -266,6 +275,7 @@ const UI = (() => {
       clear.hidden = !input.value;
       if (!q) { list.hidden = true; return; }
       results = getGlobes()
+        .filter(g => g.id === g.place) // one line per place
         .map(g => {
           const city = norm(g.city), country = norm(g.country), cont = norm(g.continent);
           const score = city.startsWith(q) ? 0 : country.startsWith(q) ? 1 : city.includes(q) ? 2 : (country.includes(q) || cont.includes(q)) ? 3 : 9;
@@ -278,7 +288,7 @@ const UI = (() => {
       active = results.length ? 0 : -1;
       list.innerHTML = results.length
         ? results.map((g, i) => `<li role="option" data-id="${esc(g.id)}" class="${i === active ? 'active' : ''}" aria-selected="${i === active}">
-            <span class="r-flag">${g.flag}</span><span class="r-city">${esc(g.city)}</span><span class="r-country">${esc(g.country)}</span></li>`).join('')
+            <span class="r-flag">${g.flag}</span><span class="r-city">${esc(g.city)}${g.siblings.length > 1 ? ` ×${g.siblings.length}` : ""}</span><span class="r-country">${esc(g.country)}</span></li>`).join('')
         : '<li class="none">No match — maybe the next trip?</li>';
       list.hidden = false;
       list.querySelectorAll('li[data-id]').forEach(li => li.addEventListener('mousedown', (e) => { e.preventDefault(); pick(li.dataset.id); }));
@@ -386,6 +396,7 @@ const UI = (() => {
     }
 
     function down(e) {
+      if (e.target.closest('#viewer-close')) return; // let the button receive its click
       try { el.setPointerCapture(e.pointerId); } catch (_) {}
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       moved = false;
@@ -471,29 +482,74 @@ const UI = (() => {
   })();
 
   // ---------- Detail sheet ----------
-  function renderDetail(g, pos, total) {
+  let gallery = { count: 1, index: 0, show: () => {} };
+
+  // Moves to the next/previous photo of the open snow globe; false when there is none left
+  function stepPhoto(dir) {
+    const i = gallery.index + dir;
+    if (i < 0 || i >= gallery.count) return false;
+    gallery.show(i);
+    return true;
+  }
+
+  function renderDetail(g, pos, total, onOpen) {
     const hero = $('#detail-hero');
     hero.style.setProperty('--c', g.color);
     hero.querySelectorAll('.hero-img, .hero-ph').forEach(n => n.remove());
+    gallery = { count: Math.max(1, g.photos.length), index: 0, show: () => {} };
     const holder = document.createElement('div');
-    if (g.photo) {
+    if (g.photos.length) {
+      const n = g.photos.length;
+      const alt = (i) => `Snow globe from ${g.city}` + (n > 1 ? `, photo ${i + 1} of ${n}` : '');
       holder.className = 'hero-img';
-      holder.innerHTML = `<img src="${esc(g.photo)}" alt="Snow globe from ${esc(g.city)}">
+      holder.innerHTML = `
+        <div class="hero-back" style="background-image:url('${esc(g.photos[0].thumb).replace(/&#39;/g, '%27')}')"></div>
+        <div class="hero-track">
+          ${g.photos.map((p, i) => `<div class="hero-slide"><img src="${esc(p.src)}" alt="${esc(alt(i))}" decoding="async" draggable="false"></div>`).join('')}
+        </div>
+        ${n > 1 ? `<div class="hero-dots">${g.photos.map((_, i) => `<button type="button" aria-label="Photo ${i + 1} of ${n}"></button>`).join('')}</div>` : ''}
         <button class="zoom-btn" type="button" aria-label="Zoom into the photo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>
         </button>`;
-      const openViewer = () => Viewer.open(g.photo, `Snow globe from ${g.city}`);
-      holder.querySelector('img').addEventListener('click', openViewer);
+      const dots = [...holder.querySelectorAll('.hero-dots button')];
+      const slides = [...holder.querySelectorAll('.hero-slide')];
+      gallery.show = (i) => {
+        gallery.index = Math.max(0, Math.min(n - 1, i));
+        holder.querySelector('.hero-track').style.transform = `translateX(${-100 * gallery.index}%)`;
+        dots.forEach((d, k) => { d.classList.toggle('active', k === gallery.index); d.setAttribute('aria-current', k === gallery.index); });
+        slides.forEach((sl, k) => sl.setAttribute('aria-hidden', k !== gallery.index));
+      };
+      gallery.show(0);
+      dots.forEach((d, i) => d.addEventListener('click', () => gallery.show(i)));
+      const openViewer = () => Viewer.open(g.photos[gallery.index].src, alt(gallery.index));
       holder.querySelector('.zoom-btn').addEventListener('click', openViewer);
-      holder.querySelector('img').addEventListener('error', () => {
-        holder.className = 'hero-ph';
-        holder.innerHTML = placeholderHTML(g);
+      holder.querySelectorAll('.hero-slide img').forEach((img, i) => {
+        img.addEventListener('click', openViewer);
+        img.addEventListener('error', () => {
+          if (i > 0) { // second photo missing: keep the first one only
+            gallery.show(0); gallery.count = 1;
+            holder.querySelector('.hero-dots')?.remove();
+            return;
+          }
+          gallery.count = 1; gallery.show = () => {};
+          holder.className = 'hero-ph';
+          holder.innerHTML = placeholderHTML(g);
+        });
       });
     } else {
       holder.className = 'hero-ph';
       holder.innerHTML = placeholderHTML(g);
     }
     hero.prepend(holder);
+
+    // Other snow globes from the same place
+    const sib = $('#detail-siblings');
+    sib.hidden = g.siblings.length < 2;
+    sib.innerHTML = g.siblings.length < 2 ? '' : g.siblings.map((x, i) => `
+      <button type="button" data-id="${esc(x.id)}" class="${x.id === g.id ? 'active' : ''}" aria-pressed="${x.id === g.id}" aria-label="${esc(g.city)}, snow globe ${i + 1} of ${g.siblings.length}">
+        ${x.photos.length ? `<img src="${esc(x.photos[0].thumb)}" alt="">` : `<span>${i + 1}</span>`}
+      </button>`).join('');
+    sib.querySelectorAll('button').forEach(b => b.addEventListener('click', () => onOpen(b.dataset.id)));
 
     $('#detail-city').textContent = g.city;
     $('#detail-country').textContent = `${g.flag}  ${g.country}` + (g.date ? `, ${g.date.getFullYear()}` : '');
@@ -526,5 +582,5 @@ const UI = (() => {
       <span class="hero-note">Photo coming soon</span>`;
   }
 
-  return { toast, renderChips, renderVitrine, renderSummary, renderStats, setupDrawer, setupSearch, renderDetail, Snow, Flurry, Viewer, isDesktop, $ };
+  return { toast, renderChips, renderVitrine, renderSummary, renderStats, setupDrawer, setupSearch, renderDetail, stepPhoto, Snow, Flurry, Viewer, isDesktop, $ };
 })();

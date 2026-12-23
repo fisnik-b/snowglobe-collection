@@ -19,7 +19,7 @@
     const rank = (c) => known.includes(c) ? known.indexOf(c) : 99;
     return [...list].sort((a, b) =>
       (counts[b.continent] - counts[a.continent]) || (rank(a.continent) - rank(b.continent)) ||
-      a.country.localeCompare(b.country) || a.city.localeCompare(b.city));
+      a.country.localeCompare(b.country) || a.city.localeCompare(b.city) || a.index - b.index);
   }
   const ordered = () => sorted(filtered());
 
@@ -53,7 +53,7 @@
     }
     state.current = g;
     const list = ordered();
-    UI.renderDetail(g, list.findIndex(x => x.id === g.id), list.length);
+    UI.renderDetail(g, list.findIndex(x => x.id === g.id), list.length, (other) => open(other));
 
     const detail = $('#detail');
     const wasOpen = detail.classList.contains('open');
@@ -106,15 +106,19 @@
   // Swipe on the detail sheet: left/right = next/previous, down = close
   function setupDetailGestures() {
     const el = $('#detail');
-    let x0, y0, t0;
-    el.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
+    let x0, y0, t0, onPhoto;
+    el.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); onPhoto = !!e.target.closest('#detail-hero'); }, { passive: true });
     el.addEventListener('touchend', (e) => {
       if (x0 == null) return;
       const t = e.changedTouches[0];
       const dx = t.clientX - x0, dy = t.clientY - y0;
       x0 = null;
       if (Date.now() - t0 > 700) return;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        // on the picture: second photo first, then the next snow globe
+        const dir = dx < 0 ? 1 : -1;
+        if (!(onPhoto && UI.stepPhoto(dir))) step(dir);
+      }
       else if (dy > 80 && Math.abs(dy) > Math.abs(dx) * 1.4 && el.scrollTop <= 0) close();
     }, { passive: true });
   }
