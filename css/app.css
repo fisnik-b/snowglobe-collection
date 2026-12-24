@@ -103,6 +103,10 @@ body.ready #map .maplibregl-canvas { opacity: 1; }
   display: grid; place-items: center; color: var(--text);
   transition: transform .2s var(--ease), background .2s;
 }
+.top-actions { display: flex; gap: 8px; flex: none; }
+.brand-sub { white-space: nowrap; }
+@media (max-width: 399px) { html[lang="en"] .brand-sub { font-size: min(12px, 2.9vw); } }
+.lang { font-size: 13px; font-weight: 600; letter-spacing: .03em; }
 .icon-btn:active { transform: scale(.92); }
 
 /* Search */

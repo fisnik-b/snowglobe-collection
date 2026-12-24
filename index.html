@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>mySnowglobes</title>
-  <meta name="description" content="A collection of snow globes from cities around the world, on an interactive 3D globe.">
+  <meta name="description" content="Une collection de boules à neige du monde entier, sur un globe 3D interactif.">
   <meta name="theme-color" content="#070b16">
   <meta name="color-scheme" content="dark">
 
@@ -19,7 +19,7 @@
 
   <!-- Link previews (WhatsApp, iMessage…) -->
   <meta property="og:title" content="mySnowglobes">
-  <meta property="og:description" content="A collection of snow globes from cities around the world.">
+  <meta property="og:description" content="Une collection de boules à neige du monde entier.">
   <meta property="og:image" content="https://fisnik-b.github.io/snowglobe-collection/assets/icon-512.png?v=2">
 
   <link rel="preconnect" href="https://docs.google.com">
@@ -30,19 +30,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/app.css?v=20261224b">
+  <link rel="stylesheet" href="css/app.css?v=20261224d">
 </head>
 <body>
 
   <!-- Map (full screen) -->
-  <div id="map" aria-label="Interactive globe of the snow globe collection"></div>
+  <div id="map" data-t-label="mapLabel" aria-label="Globe interactif de la collection de boules à neige"></div>
   <div class="vignette" aria-hidden="true"></div>
   <canvas id="flurry" class="flurry" aria-hidden="true"></canvas>
 
   <!-- Loading screen -->
   <div id="loader" class="loader quiet" role="status">
     <div class="loader-globe" aria-hidden="true"><span>❄</span></div>
-    <p>Shaking the snow globes…</p>
+    <p data-t="loading">On secoue les boules à neige…</p>
   </div>
 
   <!-- Top: brand, search, continent filters -->
@@ -55,41 +55,44 @@
           <p id="brand-sub" class="brand-sub">&nbsp;</p>
         </div>
       </div>
-      <button id="reset-view" class="icon-btn glass" type="button" aria-label="Back to the whole globe" title="Whole globe">
+      <div class="top-actions">
+      <button id="lang" class="icon-btn glass lang" type="button" data-t="switchLabel" data-t-label="switchTitle" data-t-title="switchTitle" aria-label="Switch to English">EN</button>
+      <button id="reset-view" class="icon-btn glass" type="button" data-t-label="wholeGlobe" data-t-title="wholeGlobe" aria-label="Revenir au globe entier">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
       </button>
+      </div>
     </div>
 
     <div class="search glass">
       <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="search" type="search" placeholder="Search a city or country" autocomplete="off" spellcheck="false" aria-label="Search a city or country">
-      <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>
+      <input id="search" type="search" data-t-ph="search" data-t-label="search" placeholder="Chercher une ville ou un pays" autocomplete="off" spellcheck="false" aria-label="Chercher une ville ou un pays">
+      <button id="search-clear" class="search-clear" type="button" data-t-label="clearSearch" aria-label="Effacer la recherche" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <ul id="search-results" class="search-results" role="listbox" hidden></ul>
     </div>
 
-    <nav id="chips" class="chips" aria-label="Filter by continent"></nav>
+    <nav id="chips" class="chips" data-t-label="filter" aria-label="Filtrer par continent"></nav>
   </header>
 
   <!-- Surprise: opens a random snow globe (also by shaking the phone) -->
-  <button id="surprise" class="surprise glass" type="button" aria-label="Surprise me: open a random snow globe">
+  <button id="surprise" class="surprise glass" type="button" data-t-label="surpriseLabel" aria-label="Surprends-moi : ouvrir une boule au hasard">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M7.5 15.5L6 21h12l-1.5-5.5M9.5 8v.01M13.5 6.5v.01M12 11v.01M15 10.5v.01"/></svg>
-    <span class="surprise-text">Surprise me
+    <span class="surprise-text"><span data-t="surprise">Surprends-moi</span>
       <small id="shake-hint" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/></svg><span></span></small>
     </span>
   </button>
 
   <!-- Drawer: collection + stats -->
-  <section id="drawer" class="drawer glass" data-state="peek" aria-label="Collection">
-    <div class="drawer-handle" id="drawer-handle" role="button" tabindex="0" aria-label="Expand or collapse the panel">
+  <section id="drawer" class="drawer glass" data-state="peek" data-t-label="collection" aria-label="Collection">
+    <div class="drawer-handle" id="drawer-handle" role="button" tabindex="0" data-t-label="drawer" aria-label="Agrandir ou réduire le panneau">
       <span class="grip" aria-hidden="true"></span>
     </div>
     <div class="drawer-head">
       <div id="drawer-summary" class="drawer-summary"></div>
       <div class="tabs" role="tablist">
-        <button class="tab active" role="tab" data-tab="collection" aria-selected="true">Collection</button>
-        <button class="tab" role="tab" data-tab="stats" aria-selected="false">Stats</button>
+        <button class="tab active" role="tab" data-tab="collection" data-t="collection" aria-selected="true">Collection</button>
+        <button class="tab" role="tab" data-tab="stats" data-t="stats" aria-selected="false">Statistiques</button>
       </div>
     </div>
     <div class="drawer-body" id="drawer-body">
@@ -104,7 +107,7 @@
   <article id="detail" class="detail glass" aria-hidden="true" aria-live="polite">
     <div class="detail-hero" id="detail-hero">
       <canvas id="snow" class="snow" aria-hidden="true"></canvas>
-      <button id="detail-close" class="icon-btn detail-close" type="button" aria-label="Close">
+      <button id="detail-close" class="icon-btn detail-close" type="button" data-t-label="close" aria-label="Fermer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
@@ -113,42 +116,43 @@
         <h2 id="detail-city"></h2>
         <p id="detail-country" class="detail-country"></p>
       </div>
-      <div id="detail-siblings" class="siblings" role="group" aria-label="Snow globes from the same place" hidden></div>
+      <div id="detail-siblings" class="siblings" role="group" data-t-label="siblings" aria-label="Boules à neige du même lieu" hidden></div>
       <div id="detail-meta" class="detail-meta"></div>
       <p id="detail-notes" class="detail-notes" hidden></p>
       <div class="detail-actions">
-        <button id="detail-prev" class="pill-btn" type="button" aria-label="Previous snow globe">
+        <button id="detail-prev" class="pill-btn" type="button" data-t-label="prev" aria-label="Boule précédente">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
         <span id="detail-pos" class="detail-pos"></span>
-        <button id="detail-next" class="pill-btn" type="button" aria-label="Next snow globe">
+        <button id="detail-next" class="pill-btn" type="button" data-t-label="next" aria-label="Boule suivante">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
         </button>
         <button id="detail-share" class="pill-btn share" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>
-          Share
+          <span data-t="share">Partager</span>
         </button>
       </div>
     </div>
   </article>
 
   <!-- Full-screen photo viewer with pinch zoom -->
-  <div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+  <div id="viewer" class="viewer" role="dialog" aria-modal="true" data-t-label="photo" aria-label="Photo" hidden>
     <img id="viewer-img" alt="" draggable="false">
-    <button id="viewer-close" class="icon-btn viewer-close" type="button" aria-label="Close photo">
+    <button id="viewer-close" class="icon-btn viewer-close" type="button" data-t-label="closePhoto" aria-label="Fermer la photo">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <p id="viewer-hint" class="viewer-hint">Pinch or double-tap to zoom</p>
+    <p id="viewer-hint" class="viewer-hint" data-t="zoomHint">Pince ou touche deux fois pour zoomer</p>
   </div>
 
   <div id="toast" class="toast" role="status" hidden></div>
 
   <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-  <script src="js/config.js?v=20261224b"></script>
-  <script src="js/data.js?v=20261224b"></script>
-  <script src="js/globe.js?v=20261224b"></script>
-  <script src="js/shake.js?v=20261224b"></script>
-  <script src="js/ui.js?v=20261224b"></script>
-  <script src="js/app.js?v=20261224b"></script>
+  <script src="js/config.js?v=20261224d"></script>
+  <script src="js/i18n.js?v=20261224d"></script>
+  <script src="js/data.js?v=20261224d"></script>
+  <script src="js/globe.js?v=20261224d"></script>
+  <script src="js/shake.js?v=20261224d"></script>
+  <script src="js/ui.js?v=20261224d"></script>
+  <script src="js/app.js?v=20261224d"></script>
 </body>
 </html>

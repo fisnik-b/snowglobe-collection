@@ -24,6 +24,7 @@ Ma collection de boules à neige sur un globe 3D interactif.
 | `photo` | non | `colombo_1.jpg` | Photo principale, dans `photos/` |
 | `photo_2` | non | `colombo_2.jpg` | Deuxième photo |
 | `date_added` | non | `2025-11` | Mois d'ajout → tri « Newest » et stats par année |
+| `city_fr` | non | `Séville` | Nom français, si le site ne le traduit pas déjà (liste dans `js/i18n.js`) |
 | `notes` | non | `Offerte par…` | Petit texte affiché sur la fiche |
 
 Les colonnes facultatives peuvent être ajoutées à droite à tout moment ; le site les détecte par leur nom.
@@ -35,9 +36,10 @@ Les colonnes facultatives peuvent être ajoutées à droite à tout moment ; le 
 - Vitrine : les boules posées sur des étagères, 4 par planche, un rayon par continent, rangées par pays
 - Statistiques : continents, records, pays, ajouts par année
 - Plusieurs boules d'un même lieu : un seul point sur le globe (×2), chaque boule sur l'étagère et dans la fiche
-- **Surprise me** : ouvre une boule au hasard, sans répétition, dans le continent filtré ; aussi en secouant le téléphone
+- **Surprends-moi** : ouvre une boule au hasard, sans répétition, dans le continent filtré ; aussi en secouant le téléphone
   (sur iPhone, toucher d'abord le bouton une fois par visite pour autoriser le mouvement)
-- Noms de lieux du globe en anglais uniquement
+- Site en français par défaut, bouton **EN / FR** en haut (choix mémorisé) ; noms du globe dans la même langue, jamais dans un autre alphabet
+- La recherche accepte le français et l'anglais dans les deux langues
 - Fiche par boule façon « socle souvenir » : photo, nom gravé en doré, neige, boule suivante/précédente
   (boutons, flèches ou balayage)
 - Lien direct vers une boule : `…/snowglobe-collection/#colombo` (bouton **Share**)
@@ -49,6 +51,7 @@ Les colonnes facultatives peuvent être ajoutées à droite à tout moment ; le 
 index.html            page
 css/app.css           styles (thème sombre)
 js/config.js          réglages : lien du Sheets, couleurs, point de référence
+js/i18n.js            textes français / anglais, noms de villes
 js/data.js            lecture du Sheets, drapeaux, statistiques
 js/globe.js           globe 3D (MapLibre + OpenFreeMap)
 js/shake.js           détection du téléphone secoué

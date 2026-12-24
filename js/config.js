@@ -4,7 +4,7 @@
 const CONFIG = {
   // Google Sheets published as CSV (File → Share → Publish to web → CSV).
   // Columns read: city, country, country_code, continent, latitude, longitude
-  // Optional:     photo, date_added, notes
+  // Optional:     photo, photo_2, city_fr, date_added, notes
   sheetUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQodB81nwsmqRIw4dE_HUsbDt7kOhSEsRcq0yilv-F037j7cXWvYMiceHYq_zwSh3klICQ2OQokHJvR/pub?gid=302830052&single=true&output=csv',
 
   // Folder in this repository holding the photos (column "photo" = file name).

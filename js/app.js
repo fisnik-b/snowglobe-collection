@@ -115,9 +115,11 @@
   }
 
   // Second line of the button, on phones only: tells people they can shake
-  function shakeHint(text) {
+  let hintKey = null;
+  function shakeHint(key) {
+    hintKey = key;
     if (!Shake.supported || !matchMedia('(pointer: coarse)').matches) return;
-    $('#shake-hint span').textContent = text;
+    $('#shake-hint span').textContent = I18N.t(key);
     $('#shake-hint').hidden = false;
   }
 
@@ -126,9 +128,25 @@
     const allowed = Shake.askPermission();
     surprise();
     if (await allowed) {
-      shakeHint('or shake your phone');
-      if (matchMedia('(pointer: coarse)').matches) UI.toast('Now shake your phone for another one', 3600);
+      shakeHint('shake');
+      if (matchMedia('(pointer: coarse)').matches) UI.toast(I18N.t('shakeNow'), 3600);
     }
+  }
+
+  // ---------- Language: French by default, English with the button at the top ----------
+  function switchLanguage() {
+    I18N.set(I18N.lang === 'fr' ? 'en' : 'fr');
+    if (hintKey) shakeHint(hintKey);
+    Globe.refreshLanguage();
+    if (!state.all.length) return;
+    const body = $('#drawer-body'), scroll = body.scrollTop;
+    const stats = Data.stats(state.all);
+    UI.renderSummary(stats);
+    UI.renderStats(stats, (id) => open(id));
+    renderAll();
+    Globe.setData(filtered());
+    body.scrollTop = scroll;
+    if (state.current) open(state.current.id, { fly: false }); // desktop: the sheet can stay open
   }
 
   async function share() {
@@ -138,9 +156,9 @@
     const data = { title: `${g.city} · mySnowglobes`, text: `${g.flag} ${g.city}, ${g.country}`, url };
     try {
       if (navigator.share) await navigator.share(data);
-      else { await navigator.clipboard.writeText(url); UI.toast('Link copied'); }
+      else { await navigator.clipboard.writeText(url); UI.toast(I18N.t('copied')); }
     } catch (e) {
-      if (e.name !== 'AbortError') UI.toast('Could not share this link');
+      if (e.name !== 'AbortError') UI.toast(I18N.t('shareFail'));
     }
   }
 
@@ -172,8 +190,9 @@
     $('#detail-share').addEventListener('click', share);
     $('#reset-view').addEventListener('click', () => { close(); if (state.continent !== 'all') setContinent('all'); else Globe.resetView(); });
     setupDetailGestures();
+    $('#lang').addEventListener('click', switchLanguage);
     $('#surprise').addEventListener('click', onSurpriseTap);
-    shakeHint(Shake.needsPermission ? 'Tap once, then shake your phone' : 'or shake your phone');
+    shakeHint(Shake.needsPermission ? 'shakeFirst' : 'shake');
     Shake.start(() => { if (state.all.length) surprise(); });
 
     document.addEventListener('keydown', (e) => {
@@ -207,17 +226,18 @@
     const loader = $('#loader');
     if (!loader) {
       // the globe is already on screen: say it in a toast instead
-      UI.toast('The snow globes could not be loaded. Check your connection and refresh.', 8000);
+      UI.toast(I18N.t('loadFail'), 8000);
       return;
     }
     document.body.classList.remove('ready');
     loader.classList.remove('quiet');
     loader.classList.add('error');
-    $('#loader p').textContent = 'The collection could not be loaded. Check your connection and refresh.';
+    $('#loader p').textContent = I18N.t('loadFail');
   }
 
   // ---------- Boot: globe first, no waiting screen ----------
   try {
+    I18N.applyStatic();
     drawer = UI.setupDrawer();
     UI.setupSearch(() => state.all, (id) => open(id));
     wire();

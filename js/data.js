@@ -86,8 +86,13 @@ const Data = (() => {
       globes.push({
         id,
         index: globes.length,
-        city: r.city,
-        country: r.country || '',
+        // names in both languages; city / country follow the language on screen
+        cityEn: r.city,
+        cityFr: I18N.cityFr(r.city, r.city_fr),
+        countryEn: r.country || '',
+        countryFr: I18N.countryFr((r.country_code || '').toUpperCase(), r.country || ''),
+        get city() { return I18N.lang === 'fr' ? this.cityFr : this.cityEn; },
+        get country() { return I18N.lang === 'fr' ? this.countryFr : this.countryEn; },
         code: (r.country_code || '').toUpperCase(),
         flag: flag(r.country_code),
         continent: r.continent || 'Other',
@@ -104,7 +109,7 @@ const Data = (() => {
     // Several snow globes from the same place share one point on the map
     const places = {};
     globes.forEach(g => {
-      const key = slugify(g.city) + '|' + g.code;
+      const key = slugify(g.cityEn) + '|' + g.code;
       (places[key] = places[key] || []).push(g);
     });
     Object.values(places).forEach(list => list.forEach(g => { g.place = list[0].id; g.siblings = list; }));

@@ -6,13 +6,15 @@ const Globe = (() => {
   let interacting = false;
   let selectedId = null;
 
-  // Place names in English only: the English name, else the local one if it is in Latin letters.
+  // Place names in the language on screen (French or English), always in Latin letters.
   // Names that exist only in another alphabet (Arabic, Cyrillic…) are left out.
-  const ENGLISH_NAME = ['coalesce',
+  const placeName = () => ['coalesce',
+    ['get', 'name:' + I18N.lang],
     ['get', 'name:en'],
     ['get', 'name:latin'],
     ['case', ['has', 'name:nonlatin'], '', ['coalesce', ['get', 'name_en'], '']],
   ];
+  const namedLayers = [];
 
   // ---------- Base style: fetch Positron and re-colour it for the night ----------
   async function buildStyle() {
@@ -69,7 +71,7 @@ const Globe = (() => {
           // reuse the base map's font for our labels (plain list of font names only)
           const f = l.layout['text-font'];
           if (Array.isArray(f) && f.length && f.every(x => typeof x === 'string' && x.includes(' '))) fontStack = f;
-          if (JSON.stringify(l.layout['text-field'] || '').includes('name')) l.layout['text-field'] = ENGLISH_NAME;
+          if (JSON.stringify(l.layout['text-field'] || '').includes('name')) { l.layout['text-field'] = placeName(); namedLayers.push(l.id); }
           const strong = id.includes('country') || id.includes('continent');
           l.paint['text-color'] = strong ? C.label : C.labelSoft;
           l.paint['text-halo-color'] = C.halo;
@@ -310,6 +312,10 @@ const Globe = (() => {
     map.setPaintProperty('country-edge', 'line-color', color);
   }
 
+  function refreshLanguage() {
+    if (map) namedLayers.forEach(id => map.setLayoutProperty(id, 'text-field', placeName()));
+  }
+
   function select(g, { fly = true, bottomPad = 0 } = {}) {
     spinning = false;
     selectedId = g.place;
@@ -342,5 +348,5 @@ const Globe = (() => {
     map.flyTo({ center: HOME, zoom: startZoom(), padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: 1600, essential: true });
   }
 
-  return { init, intro, cascade, setData, setCountries, select, clearSelection, fitTo, resetView };
+  return { init, intro, cascade, setData, setCountries, refreshLanguage, select, clearSelection, fitTo, resetView };
 })();
