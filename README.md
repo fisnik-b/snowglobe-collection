@@ -35,6 +35,9 @@ Les colonnes facultatives peuvent être ajoutées à droite à tout moment ; le 
 - Vitrine : les boules posées sur des étagères, 4 par planche, un rayon par continent, rangées par pays
 - Statistiques : continents, records, pays, ajouts par année
 - Plusieurs boules d'un même lieu : un seul point sur le globe (×2), chaque boule sur l'étagère et dans la fiche
+- **Surprise me** : ouvre une boule au hasard, sans répétition, dans le continent filtré ; aussi en secouant le téléphone
+  (sur iPhone, toucher d'abord le bouton une fois par visite pour autoriser le mouvement)
+- Noms de lieux du globe en anglais uniquement
 - Fiche par boule façon « socle souvenir » : photo, nom gravé en doré, neige, boule suivante/précédente
   (boutons, flèches ou balayage)
 - Lien direct vers une boule : `…/snowglobe-collection/#colombo` (bouton **Share**)
@@ -48,6 +51,7 @@ css/app.css           styles (thème sombre)
 js/config.js          réglages : lien du Sheets, couleurs, point de référence
 js/data.js            lecture du Sheets, drapeaux, statistiques
 js/globe.js           globe 3D (MapLibre + OpenFreeMap)
+js/shake.js           détection du téléphone secoué
 js/ui.js              interface : filtres, recherche, panneau, fiche
 js/app.js             assemblage
 photos/               photos des boules à neige (photos/thumbs/ : miniatures de la vitrine)

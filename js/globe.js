@@ -6,6 +6,14 @@ const Globe = (() => {
   let interacting = false;
   let selectedId = null;
 
+  // Place names in English only: the English name, else the local one if it is in Latin letters.
+  // Names that exist only in another alphabet (Arabic, Cyrillic…) are left out.
+  const ENGLISH_NAME = ['coalesce',
+    ['get', 'name:en'],
+    ['get', 'name:latin'],
+    ['case', ['has', 'name:nonlatin'], '', ['coalesce', ['get', 'name_en'], '']],
+  ];
+
   // ---------- Base style: fetch Positron and re-colour it for the night ----------
   async function buildStyle() {
     let style;
@@ -61,6 +69,7 @@ const Globe = (() => {
           // reuse the base map's font for our labels (plain list of font names only)
           const f = l.layout['text-font'];
           if (Array.isArray(f) && f.length && f.every(x => typeof x === 'string' && x.includes(' '))) fontStack = f;
+          if (JSON.stringify(l.layout['text-field'] || '').includes('name')) l.layout['text-field'] = ENGLISH_NAME;
           const strong = id.includes('country') || id.includes('continent');
           l.paint['text-color'] = strong ? C.label : C.labelSoft;
           l.paint['text-halo-color'] = C.halo;

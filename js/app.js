@@ -90,6 +90,37 @@
     open(next.id);
   }
 
+  // ---------- Surprise: a random snow globe, by button or by shaking the phone ----------
+  let bag = []; // shuffled ids still to come, so nothing repeats before every globe was shown
+  function surprise() {
+    const pool = filtered(); // respects the continent filter
+    if (!pool.length || UI.Viewer.isOpen) return;
+    const ids = new Set(pool.map(g => g.id));
+    const current = state.current && state.current.id;
+    let left = bag.filter(id => ids.has(id) && id !== current);
+    if (!left.length) {
+      left = [...ids].filter(id => id !== current || ids.size === 1);
+      for (let i = left.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [left[i], left[j]] = [left[j], left[i]];
+      }
+    }
+    const id = left.pop();
+    bag = left;
+    const btn = $('#surprise');
+    btn.classList.remove('shaking'); void btn.offsetWidth; btn.classList.add('shaking');
+    if (document.activeElement) document.activeElement.blur();
+    UI.Flurry.start(2200);
+    open(id);
+  }
+
+  // iPhone only allows motion access from a tap, so the button asks for it the first time
+  async function onSurpriseTap() {
+    const allowed = Shake.askPermission();
+    surprise();
+    if (await allowed && matchMedia('(pointer: coarse)').matches) UI.toast('Now shake your phone for another one', 3600);
+  }
+
   async function share() {
     const g = state.current;
     if (!g) return;
@@ -131,6 +162,8 @@
     $('#detail-share').addEventListener('click', share);
     $('#reset-view').addEventListener('click', () => { close(); if (state.continent !== 'all') setContinent('all'); else Globe.resetView(); });
     setupDetailGestures();
+    $('#surprise').addEventListener('click', onSurpriseTap);
+    Shake.start(() => { if (state.all.length) surprise(); });
 
     document.addEventListener('keydown', (e) => {
       if (e.target.matches('input')) return;
