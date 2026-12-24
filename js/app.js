@@ -107,11 +107,16 @@
     }
     const id = left.pop();
     bag = left;
-    const btn = $('#surprise');
-    btn.classList.remove('shaking'); void btn.offsetWidth; btn.classList.add('shaking');
+    ['#surprise', '#detail-surprise'].forEach(sel => {
+      const btn = $(sel);
+      btn.classList.remove('shaking'); void btn.offsetWidth; btn.classList.add('shaking');
+    });
     if (document.activeElement) document.activeElement.blur();
     UI.Flurry.start(2200);
     open(id);
+    // load the next photo in advance, so tapping again shows it right away
+    const next = state.all.find(g => g.id === left[left.length - 1]);
+    if (next && next.photo) new Image().src = next.photo;
   }
 
   // Second line of the button, on phones only: tells people they can shake
@@ -149,17 +154,33 @@
     if (state.current) open(state.current.id, { fly: false }); // desktop: the sheet can stay open
   }
 
+  // The modern clipboard and the phone's share menu only exist on https:// pages;
+  // the hidden text field also works on http:// and in in-app browsers.
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) { /* older way below */ }
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(field);
+    field.select();
+    field.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) { /* reported by the caller */ }
+    field.remove();
+    return ok;
+  }
+
   async function share() {
     const g = state.current;
     if (!g) return;
     const url = location.origin + location.pathname + '#' + g.id;
     const data = { title: `${g.city} · mySnowglobes`, text: `${g.flag} ${g.city}, ${g.country}`, url };
-    try {
-      if (navigator.share) await navigator.share(data);
-      else { await navigator.clipboard.writeText(url); UI.toast(I18N.t('copied')); }
-    } catch (e) {
-      if (e.name !== 'AbortError') UI.toast(I18N.t('shareFail'));
+    if (navigator.share) {
+      try { await navigator.share(data); return; }
+      catch (e) { if (e.name === 'AbortError') return; } // closed by the visitor
     }
+    UI.toast(I18N.t(await copyText(url) ? 'copied' : 'shareFail'));
   }
 
   // Swipe on the detail sheet: left/right = next/previous, down = close
@@ -192,6 +213,7 @@
     setupDetailGestures();
     $('#lang').addEventListener('click', switchLanguage);
     $('#surprise').addEventListener('click', onSurpriseTap);
+    $('#detail-surprise').addEventListener('click', onSurpriseTap);
     shakeHint(Shake.needsPermission ? 'shakeFirst' : 'shake');
     Shake.start(() => { if (state.all.length) surprise(); });
 
