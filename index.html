@@ -30,19 +30,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/app.css?v=20261224d">
+  <link rel="stylesheet" href="css/app.css?v=20261224e">
 </head>
 <body>
 
   <!-- Map (full screen) -->
-  <div id="map" data-t-label="mapLabel" aria-label="Globe interactif de la collection de boules à neige"></div>
+  <div id="map" data-t-label="mapLabel" aria-label="Globe interactif de la collection de snowglobes"></div>
   <div class="vignette" aria-hidden="true"></div>
   <canvas id="flurry" class="flurry" aria-hidden="true"></canvas>
 
   <!-- Loading screen -->
   <div id="loader" class="loader quiet" role="status">
     <div class="loader-globe" aria-hidden="true"><span>❄</span></div>
-    <p data-t="loading">On secoue les boules à neige…</p>
+    <p data-t="loading">On secoue les snowglobes…</p>
   </div>
 
   <!-- Top: brand, search, continent filters -->
@@ -76,7 +76,7 @@
   </header>
 
   <!-- Surprise: opens a random snow globe (also by shaking the phone) -->
-  <button id="surprise" class="surprise glass" type="button" data-t-label="surpriseLabel" aria-label="Surprends-moi : ouvrir une boule au hasard">
+  <button id="surprise" class="surprise glass" type="button" data-t-label="surpriseLabel" aria-label="Surprends-moi : ouvrir un snowglobe au hasard">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M7.5 15.5L6 21h12l-1.5-5.5M9.5 8v.01M13.5 6.5v.01M12 11v.01M15 10.5v.01"/></svg>
     <span class="surprise-text"><span data-t="surprise">Surprends-moi</span>
       <small id="shake-hint" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/></svg><span></span></small>
@@ -116,15 +116,15 @@
         <h2 id="detail-city"></h2>
         <p id="detail-country" class="detail-country"></p>
       </div>
-      <div id="detail-siblings" class="siblings" role="group" data-t-label="siblings" aria-label="Boules à neige du même lieu" hidden></div>
+      <div id="detail-siblings" class="siblings" role="group" data-t-label="siblings" aria-label="Snowglobes du même lieu" hidden></div>
       <div id="detail-meta" class="detail-meta"></div>
       <p id="detail-notes" class="detail-notes" hidden></p>
       <div class="detail-actions">
-        <button id="detail-prev" class="pill-btn" type="button" data-t-label="prev" aria-label="Boule précédente">
+        <button id="detail-prev" class="pill-btn" type="button" data-t-label="prev" aria-label="Snowglobe précédent">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
         <span id="detail-pos" class="detail-pos"></span>
-        <button id="detail-next" class="pill-btn" type="button" data-t-label="next" aria-label="Boule suivante">
+        <button id="detail-next" class="pill-btn" type="button" data-t-label="next" aria-label="Snowglobe suivant">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
         </button>
         <button id="detail-share" class="pill-btn share" type="button">
@@ -147,12 +147,12 @@
   <div id="toast" class="toast" role="status" hidden></div>
 
   <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-  <script src="js/config.js?v=20261224d"></script>
-  <script src="js/i18n.js?v=20261224d"></script>
-  <script src="js/data.js?v=20261224d"></script>
-  <script src="js/globe.js?v=20261224d"></script>
-  <script src="js/shake.js?v=20261224d"></script>
-  <script src="js/ui.js?v=20261224d"></script>
-  <script src="js/app.js?v=20261224d"></script>
+  <script src="js/config.js?v=20261224e"></script>
+  <script src="js/i18n.js?v=20261224e"></script>
+  <script src="js/data.js?v=20261224e"></script>
+  <script src="js/globe.js?v=20261224e"></script>
+  <script src="js/shake.js?v=20261224e"></script>
+  <script src="js/ui.js?v=20261224e"></script>
+  <script src="js/app.js?v=20261224e"></script>
 </body>
 </html>
