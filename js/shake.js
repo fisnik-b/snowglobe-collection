@@ -41,5 +41,5 @@ const Shake = (() => {
     catch (_) { asked = false; return false; }
   }
 
-  return { start, askPermission };
+  return { start, askPermission, supported, needsPermission };
 })();

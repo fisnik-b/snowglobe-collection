@@ -114,11 +114,21 @@
     open(id);
   }
 
+  // Second line of the button, on phones only: tells people they can shake
+  function shakeHint(text) {
+    if (!Shake.supported || !matchMedia('(pointer: coarse)').matches) return;
+    $('#shake-hint span').textContent = text;
+    $('#shake-hint').hidden = false;
+  }
+
   // iPhone only allows motion access from a tap, so the button asks for it the first time
   async function onSurpriseTap() {
     const allowed = Shake.askPermission();
     surprise();
-    if (await allowed && matchMedia('(pointer: coarse)').matches) UI.toast('Now shake your phone for another one', 3600);
+    if (await allowed) {
+      shakeHint('or shake your phone');
+      if (matchMedia('(pointer: coarse)').matches) UI.toast('Now shake your phone for another one', 3600);
+    }
   }
 
   async function share() {
@@ -163,6 +173,7 @@
     $('#reset-view').addEventListener('click', () => { close(); if (state.continent !== 'all') setContinent('all'); else Globe.resetView(); });
     setupDetailGestures();
     $('#surprise').addEventListener('click', onSurpriseTap);
+    shakeHint(Shake.needsPermission ? 'Tap once, then shake your phone' : 'or shake your phone');
     Shake.start(() => { if (state.all.length) surprise(); });
 
     document.addEventListener('keydown', (e) => {

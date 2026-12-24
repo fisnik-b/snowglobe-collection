@@ -30,7 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/app.css?v=20261224a">
+  <link rel="stylesheet" href="css/app.css?v=20261224b">
 </head>
 <body>
 
@@ -75,7 +75,9 @@
   <!-- Surprise: opens a random snow globe (also by shaking the phone) -->
   <button id="surprise" class="surprise glass" type="button" aria-label="Surprise me: open a random snow globe">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M7.5 15.5L6 21h12l-1.5-5.5M9.5 8v.01M13.5 6.5v.01M12 11v.01M15 10.5v.01"/></svg>
-    Surprise me
+    <span class="surprise-text">Surprise me
+      <small id="shake-hint" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/></svg><span></span></small>
+    </span>
   </button>
 
   <!-- Drawer: collection + stats -->
@@ -142,11 +144,11 @@
   <div id="toast" class="toast" role="status" hidden></div>
 
   <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-  <script src="js/config.js?v=20261224a"></script>
-  <script src="js/data.js?v=20261224a"></script>
-  <script src="js/globe.js?v=20261224a"></script>
-  <script src="js/shake.js?v=20261224a"></script>
-  <script src="js/ui.js?v=20261224a"></script>
-  <script src="js/app.js?v=20261224a"></script>
+  <script src="js/config.js?v=20261224b"></script>
+  <script src="js/data.js?v=20261224b"></script>
+  <script src="js/globe.js?v=20261224b"></script>
+  <script src="js/shake.js?v=20261224b"></script>
+  <script src="js/ui.js?v=20261224b"></script>
+  <script src="js/app.js?v=20261224b"></script>
 </body>
 </html>

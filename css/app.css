@@ -156,14 +156,17 @@ body.ready #map .maplibregl-canvas { opacity: 1; }
 .surprise {
   position: fixed; z-index: 15; left: 50%; bottom: calc(118px + 46px + var(--safe-bottom));
   transform: translateX(-50%);
-  height: 44px; padding: 0 18px 0 14px; border-radius: 999px;
+  min-height: 44px; padding: 7px 20px 7px 15px; border-radius: 999px;
   display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
   font-size: 14.5px; font-weight: 600; border-color: rgba(156, 199, 255, .38);
   transition: opacity .3s ease, bottom .4s var(--ease), background .2s;
 }
-.surprise svg { color: var(--accent); }
+.surprise svg { color: var(--accent); flex: none; }
+.surprise-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; }
+.surprise small { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; color: #b9c6e4; }
+.surprise small svg { width: 14px; height: 14px; animation: shake 1s ease-in-out 3s 3; }
 .surprise:active { background: rgba(156, 199, 255, .2); }
-.surprise.shaking svg { animation: shake .5s ease-in-out; }
+.surprise.shaking > svg { animation: shake .5s ease-in-out; }
 @keyframes shake { 20%, 60% { transform: rotate(-18deg); } 40%, 80% { transform: rotate(18deg); } }
 body:not(.ready) .surprise { opacity: 0; pointer-events: none; }
 body[data-drawer="half"] .surprise { bottom: calc(50dvh + 14px); }
