@@ -44,6 +44,8 @@ Les colonnes facultatives peuvent être ajoutées à droite à tout moment ; le 
   (boutons, flèches ou balayage)
 - Lien direct vers une boule : `…/snowglobe-collection/#colombo` (bouton **Share**)
 - Icône pour « Ajouter à l'écran d'accueil » sur iPhone
+- Compteur de visites GoatCounter (sans cookies), au total et par snowglobe (`globe/…`), visible sur https://fisnik.goatcounter.com ;
+  les liens d'essai sont comptés à part (`essai/globe/…`)
 
 ## Structure
 

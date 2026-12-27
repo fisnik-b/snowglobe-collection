@@ -41,6 +41,23 @@
     else Globe.fitTo(filtered(), pad);
   }
 
+  // ---------- Visit counter ----------
+  // One GoatCounter event per snow globe looked at for at least a second, so
+  // flicking through with the arrows doesn't count. Preview links are kept apart.
+  let viewTimer;
+  function countView(g) {
+    clearTimeout(viewTimer);
+    viewTimer = setTimeout(() => {
+      if (state.current?.id !== g.id) return;
+      const live = location.hostname === 'mysnowglobes.ch';
+      window.goatcounter?.count?.({
+        path: (live ? '' : 'essai/') + 'globe/' + g.id,
+        title: `${g.cityEn || g.city}, ${g.countryEn || g.country}`,
+        event: true,
+      });
+    }, 1000);
+  }
+
   // ---------- Detail ----------
   function open(id, { fly = true } = {}) {
     const g = state.all.find(x => x.id === id);
@@ -51,6 +68,7 @@
       renderAll();
       Globe.setData(state.all);
     }
+    if (state.current?.id !== g.id) countView(g);
     state.current = g;
     const list = ordered();
     UI.renderDetail(g, list.findIndex(x => x.id === g.id), list.length, (other) => open(other));
